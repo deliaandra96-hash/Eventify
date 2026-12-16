@@ -1,55 +1,69 @@
-
 import './App.css';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import Header from './components/Header';
-import Footer from'./components/Footer';
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 
-import Home from'./pages/Home';
+import Header from './components/Header';
+import Footer from './components/Footer';
+
+import Home from './pages/Home';
 import Events from './pages/Events';
 import Favorites from './pages/Favorites';
+import Cart from './pages/Cart';
+
 import { FavoritesProvider } from './context/FavoritesContext';
-import {CartProvider} from "./context/CartContext";
-import Cart from "./pages/Cart";
+import { CartProvider } from './context/CartContext';
 
-// Componenta principala a aplicatiei
+// Definim rutele aplicatiei
+const router = createBrowserRouter([
+    {
+        path: '/',
+        element: (
+            <>
+                <Header />
+                <Home />
+                <Footer />
+            </>
+        )
+    },
+    {
+        path: '/events',
+        element: (
+            <>
+                <Header />
+                <Events />
+                <Footer />
+            </>
+        )
+    },
+    {
+        path: '/favorites',
+        element: (
+            <>
+                <Header />
+                <Favorites />
+                <Footer />
+            </>
+        )
+    },
+    {
+        path: '/cart',
+        element: (
+            <>
+                <Header />
+                <Cart />
+                <Footer />
+            </>
+        )
+    }
+]);
+
 function App() {
-  return (
-
-    <CartProvider>
-
-    {/* Gestionam lista de evenimentefavorite */}
-
-    <FavoritesProvider>
-     {/* BrowserRoute permite navigarea intre pagini fara reincarcarea site-ului */}
-    <BrowserRouter>
-
-    <div className="App">
-      {/* Afisam meniul principal */}
-      <Header />
-
-      {/* Zona in care vor fi afisate paginile */}
-      <main>
-        {/* Definim rutele aplicatiei */}
-
-         <Routes>
-
-          <Route path='/' element={<Home />} />
-          <Route path='/events' element={<Events />} />
-          <Route path='/favorites' element={<Favorites />} />
-          <Route path='/cart' element={<Cart />} />
-
-         </Routes>
-
-      </main>
-
-      <Footer />
-      
-    </div>
-
-    </BrowserRouter>
-    </FavoritesProvider>
-    </CartProvider>
-  );
+    return (
+        <CartProvider>
+            <FavoritesProvider>
+                <RouterProvider router={router} />
+            </FavoritesProvider>
+        </CartProvider>
+    );
 }
 
 export default App;
