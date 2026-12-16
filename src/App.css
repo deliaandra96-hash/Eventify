@@ -1,38 +1,395 @@
 .App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* Events page */
+.events-page {
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  padding: 50px 5%;
+  box-sizing: border-box;
+}
+
+.events-page h1 {
+  color: #24213a;
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+.events-page > p {
+  color: #666;
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+/* City selector */
+.city-selector {
+  margin-bottom: 35px;
+}
+
+.city-selector label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: #24213a;
+}
+
+.city-selector select {
+  width: 100%;
+  max-width: 320px;
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* Events grid */
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 30px;
+}
+
+/* Event card */
+.event-card {
+  overflow: hidden;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  border: 6px solid transparent;
+}
+
+.event-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+  border-color: #555555;
+}
+
+.event-image,
+.event-image-placeholder {
+  width: 100%;
+  height: 240px;
+}
+
+.event-image {
+  display: block;
+  object-fit: cover;
+}
+
+.event-image-placeholder {
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  background: #f0eef8;
+  color: #666;
 }
 
-.App-link {
-  color: #61dafb;
+/* Event information */
+.event-info {
+  padding: 22px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.event-info h2 {
+  color: #24213a;
+  font-size: 21px;
+  margin-bottom: 15px;
+}
+
+.event-info p {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+/* Buttons */
+.favorite-button,
+.add-to-cart-btn {
+  padding: 11px 16px;
+  margin: 8px 8px 0 0;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.favorite-button {
+  background: #f0eef8;
+  color: #6240c9;
+}
+
+.favorite-button:hover {
+  background: #e2dcf7;
+}
+
+.add-to-cart-btn {
+  background: #7955e8;
+  color: #fff;
+}
+
+.add-to-cart-btn:hover {
+  background: #6240c9;
+}
+
+.event-card-action {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.event-card-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.event-card-actions
+.add-to-cart-btn {
+  margin: 8px 0 0 auto;
+}
+
+/* Error */
+
+.error-message {
+  color: #d93025;
+  margin: 20px 0;
+}
+
+.events-attribution {
+  margin-top: 40px;
+  text-align: center;
+  color: #777;
+  font-size: 13px;
+}
+
+/* Favorites page */
+.favorites-page {
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  padding: 50px 5%;
+  box-sizing: border-box;
+}
+
+.favorites-page h1 {
+  color: #242338;
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.favorites-page > p {
+  color: #666;
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+.favorites-page 
+.event-info button {
+  background: #f3edff;
+  color: #7041d8;
+  border: none;
+  border-radius: 6px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.favorites-page
+.event-info button:hover {
+  background: #e7dcff;
+  transform: translateY(-2px);
+}
+
+.favorites-page
+.event-info a {
+  margin-left: 12px;
+}
+
+/* Mesajul pentru Favorites fara evenimente */
+.favorites-page > p:last-of-type {
+  text-align: center;
+  padding: 50px 20px;
+  margin-top: 25px;
+  background: #bbb8b8;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  color: #000000;
+  font-size: 15px;
+}
+
+/* Shopping Cart */
+.cart-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 50px 5%;
+  box-sizing: border-box;
+}
+
+.cart-page h1 {
+  color: #242338;
+  font-size: 30px;
+  margin-bottom: 30px;
+}
+
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  height: auto;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.cart-item-image {
+  width: 200px;
+  height: 210px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+/* Informatiile evenimentelor din cos */
+
+
+.cart-item-info {
+  flex: 1;
+  min-height: 0;
+}
+
+.cart-item-info h2 {
+  color: #24213a;
+  font-size: 21px;
+  margin-bottom: 15px;
+}
+
+.cart-item-info p {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+/* Butonele pt cantitatea de bilete */
+.cart-quantity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 15px 0;
+}
+
+.cart-quantity button {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 6px;
+  background: #f0eef8;
+  color: #6240c9;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.cart-quantity button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.cart-quantity span {
+  font-weight: 600;
+  color: #24213a;
+}
+
+/* Butonul de eliminare */
+.remove-cart-item {
+  background: #f3edff;
+  color: #7041d8;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.remove-cart-item:hover {
+  background: #e7dcff;
+  transform: translateY(-2px);
+}
+
+/* Mesajul afisant cand cosul este gol */
+.empty.cart {
+  text-align: center;
+  padding: 50px 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.empty-cart h2 {
+  color: #24213a;
+  margin-bottom: 12px;
+}
+
+.empty-cart p {
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.empty-cart a {
+  display: inline-block;
+  background: #7955e8;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+
+.empty-cart a:hover {
+  background: #6240c9;
+}
+
+/* Mobile layout */
+@media(max-width: 600px) {
+  .events-grid {
+    grid-template-columns: 1fr;
   }
-  to {
-    transform: rotate(360deg);
+
+  /* Shopping cart */
+  .cart-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cart-item-image {
+    width: 100%;
+    height: 200px;
   }
 }

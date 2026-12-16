@@ -1,0 +1,126 @@
+
+/* Containerul principal al sectiunii Hero */
+.hero {
+    position: relative;
+    width: 100%;
+    min-height: 480px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Imaginea de fundal */
+.hero-images {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Containerul pt text si buton */
+.hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    color: #ffffff;
+    padding: 30px;
+    max-width: 800px;
+}
+
+/* Titlul principal */
+.hero-content h1 {
+    font-size: 46px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* Descriere */
+.hero-content p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+/* Butonul Explore Events */
+.hero-button {
+    display: inline-table;
+    background: #7955e8;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 13px 28px;
+    border-radius: 7px;
+    font-weight: 600;
+    transition: background 0.3s ease;
+}
+
+/* Efect de hover */
+.hero-button:hover {
+    background: #6240c9;
+}
+
+/* Container principal al categoriilor */
+.categories {
+    padding: 60px 5%;
+    text-align: center;
+}
+
+/* Titlul sectiunii */
+.categories h2 {
+    font-size: 32px;
+    color: #24213a;
+    margin-bottom: 35px;
+}
+
+/* Containerul cardurilor */
+.category-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Fiecare card */
+.category-card {
+    overflow: hidden;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+    transition: transform 0.3s ease;
+}
+
+/* Imaginea din card */
+.category-card img {
+    display: block;
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+/* Titlul categoriei */
+.category-card h3 {
+    padding: 19px;
+    margin: 0;
+    color: #24213a;
+    font-size: 20px;
+}
+
+/* Efect de hover */
+.category-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Sectiunea finala de pe pahina Home */
+.home-cta {
+    padding: 60px 20px;
+    text-align: center;
+    background: #f3f0ff;
+}
+
+/* Titlul sectiunii finale */
+.home-cta h2 {
+    font-size: 30px;
+    color: #24213a;
+    margin-bottom: 25px;
+}
